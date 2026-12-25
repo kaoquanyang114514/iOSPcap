@@ -44,7 +44,9 @@ final class TCPFlow {
             return
         }
         if flags & TCPHeader.RST != 0 {
-            close(emit: false)
+            closed = true
+            nw?.cancel()
+            recordError("app RST")
             return
         }
         if flags & TCPHeader.FIN != 0 {
