@@ -82,7 +82,7 @@ enum CaptureShare {
     }
 
     static func clearRecords() {
-        if let url = recordsURL() { try? "".write(to: url, encoding: .utf8) }
+        if let url = recordsURL() { try? "".write(to: url, atomically: true, encoding: .utf8) }
         if let url = packetsURL() { try? Data().write(to: url) }
     }
 
