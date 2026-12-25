@@ -45,7 +45,7 @@ final class UDPHandler {
         conn.send(content: Data(payload), completion: .contentProcessed { _ in })
         conn.receiveMessage { [weak self] data, _, _, err in
             guard let self = self, let data = data, err == nil else { return }
-            let answers = self.parseDNSAnswers(data)
+            let answers = self.parseDNSAnswers(Array(data))
             if !answers.isEmpty {
                 var rec2 = rec
                 rec2.resSize = data.count
@@ -81,7 +81,7 @@ final class UDPHandler {
             conn.receiveMessage { [weak self] data, _, _, _ in
                 guard let self = self, let data = data else { return }
                 var ipID: UInt16 = 0
-                let pkt = buildUDPPacket(srcIP: hdr.dstIP, dstPort: srcPort, dstIP: hdr.srcIP, dstPort: dstPort,
+                let pkt = buildUDPPacket(srcIP: hdr.dstIP, srcPort: dstPort, dstIP: hdr.srcIP, dstPort: srcPort,
                                          payload: Array(data), ipID: &ipID)
                 self.tun?.writePacket(pkt)
                 // 继续监听
@@ -96,7 +96,7 @@ final class UDPHandler {
         conn.receiveMessage { [weak self] data, _, _, _ in
             guard let self = self, let data = data else { return }
             var ipID: UInt16 = 0
-            let pkt = buildUDPPacket(srcIP: hdr.dstIP, dstPort: srcPort, dstIP: hdr.srcIP, dstPort: dstPort,
+            let pkt = buildUDPPacket(srcIP: hdr.dstIP, srcPort: dstPort, dstIP: hdr.srcIP, dstPort: srcPort,
                                      payload: Array(data), ipID: &ipID)
             self.tun?.writePacket(pkt)
             self.continueReceive(key: key, conn: conn, hdr: hdr, srcPort: srcPort, dstPort: dstPort)
