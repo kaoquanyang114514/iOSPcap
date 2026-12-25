@@ -48,7 +48,7 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
         completionHandler()
     }
 
-    override func handleAppMessage(_ messageData: Data, completionHandler: @escaping @Sendable (Data?) -> Void) {
+    override func handleAppMessage(_ messageData: Data, completionHandler: ((Data?) -> Void)? = nil) {
         // App 发来消息（如 "ping"）
         let msg = String(data: messageData, encoding: .utf8) ?? ""
         if msg == "ping" {
