@@ -21,9 +21,6 @@ let package = Package(
         .package(url: "https://github.com/stephencelis/SQLite.swift.git", from: "0.16.0"),
         // Networking
         .package(url: "https://github.com/robbiehanson/CocoaAsyncSocket.git", from: "7.6.5"),
-        // Local QUIC packages
-        .package(path: "../SwiftQuiche"),
-        .package(path: "../SwiftLsquic"),
     ],
     targets: [
         .systemLibrary(
@@ -59,9 +56,6 @@ let package = Package(
                 .product(name: "SQLite", package: "SQLite.swift"),
                 // Networking
                 .product(name: "CocoaAsyncSocket", package: "CocoaAsyncSocket"),
-                // QUIC (iOS-only: xcframeworks have no macOS slice)
-                .product(name: "SwiftQuiche", package: "SwiftQuiche", condition: .when(platforms: [.iOS])),
-                .product(name: "SwiftLsquic", package: "SwiftLsquic", condition: .when(platforms: [.iOS])),
                 // System
                 "Czlib",
             ],
