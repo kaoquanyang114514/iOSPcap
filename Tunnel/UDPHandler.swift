@@ -89,7 +89,7 @@ final class UDPHandler {
                 self.continueReceive(key: key, conn: conn, hdr: hdr, srcPort: srcPort, dstPort: dstPort)
             }
         }
-        udpSessions[key]?.conn.send(content: Data(payload), completion: { _ in })
+        udpSessions[key]?.conn.send(content: Data(payload), completion: .contentProcessed { _ in })
     }
 
     func continueReceive(key: String, conn: NWConnection, hdr: IPv4Header, srcPort: UInt16, dstPort: UInt16) {
