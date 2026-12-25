@@ -20,17 +20,17 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild -project Knot.xcodeproj \
-            -target KnotApp-iOS \
+            -scheme KnotApp-iOS \
             -configuration Release \
-            -sdk iphoneos \
-            CONFIGURATION_BUILD_DIR="$PWD/build/Products" \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             build 2>&1 | tee /tmp/knot_build.log | tail -80
 
       - name: Fake-sign with entitlements
         working-directory: knot
         run: |
-          APP="$PWD/build/Products/KnotApp-iOS.app"
+          APP=$(find build/Build/Products -name "KnotApp-iOS.app" -path "*iphoneos*" | head -1)
           echo "App: $APP"
           ls -la "$APP"
           ldid -Sentitlements/app.entitlements "$APP/KnotApp-iOS"
@@ -42,12 +42,12 @@ jobs:
       - name: Package IPA
         working-directory: knot
         run: |
+          APP=$(find build/Build/Products -name "KnotApp-iOS.app" -path "*iphoneos*" | head -1)
           mkdir -p Payload
           rm -rf Payload/*
-          cp -r build/Products/KnotApp-iOS.app Payload/
+          cp -r "$APP" Payload/
           zip -qry Knot-unsigned.ipa Payload
           ls -la Knot-unsigned.ipa
-          echo "IPA_SIZE=$(stat -f %z Knot-unsigned.ipa)" >> "$GITHUB_ENV"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
