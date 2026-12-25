@@ -44,14 +44,14 @@ final class TunLoop {
         let totalLen = Int(hdr.totalLength)
         guard totalLen <= arr.count else { return }
         let payload = Array(arr[ihl..<totalLen])
-        if hdr.protocol == 6 {
+        if hdr.proto == 6 {
             // TCP
             guard let tcp = TCPHeader.parse(arr, off: ihl) else { return }
             let doff = Int(tcp.dataOffset) * 4
             guard payload.count >= doff else { return }
             let tcpPayload = Array(payload[doff...])
             tcpTable.handlePacket(hdr: hdr, tcp: tcp, payload: tcpPayload, packetData: pkt)
-        } else if hdr.protocol == 17 {
+        } else if hdr.proto == 17 {
             // UDP
             guard payload.count >= 8 else { return }
             let srcPort = uint16(payload, 0)
