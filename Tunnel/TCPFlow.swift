@@ -123,7 +123,7 @@ final class TCPFlow {
                 if !self.pendingToServer.isEmpty {
                     let d = self.pendingToServer
                     self.pendingToServer = Data()
-                    nw.send(content: d, completion: .contentProcessed { _ in })
+                    nw?.send(content: d, completion: .contentProcessed { _ in })
                 }
             case .failed(let err):
                 self.recordError("conn: \(err)")
