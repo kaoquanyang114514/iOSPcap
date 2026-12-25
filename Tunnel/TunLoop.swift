@@ -62,6 +62,6 @@ final class TunLoop {
     }
 
     func writePacket(_ data: Data) {
-        provider?.packetFlow.writePackets([data], [NSNumber(value: AF_INET)])
+        provider?.packetFlow.writePackets([data], withProtocols: [NSNumber(value: AF_INET)])
     }
 }
