@@ -1,0 +1,44 @@
+name: iOSPcap
+options:
+  bundleIdPrefix: com.pcap
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+
+targets:
+  iOSPcap:
+    type: application
+    platform: iOS
+    sources:
+      - path: iOSPcap
+      - path: Shared
+    dependencies:
+      - target: PcapTunnel
+        embed: true
+    info:
+      path: iOSPcap/Info.plist
+    entitlements:
+      path: entitlements/app.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pcap.app
+        PRODUCT_NAME: iOSPcap
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        SWIFT_VERSION: "5.9"
+
+  PcapTunnel:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Tunnel
+      - path: Shared
+    info:
+      path: Tunnel/Info.plist
+    entitlements:
+      path: entitlements/tunnel.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pcap.tunnel
+        PRODUCT_NAME: PcapTunnel
+        SWIFT_VERSION: "5.9"
