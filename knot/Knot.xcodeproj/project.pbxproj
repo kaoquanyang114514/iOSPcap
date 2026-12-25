@@ -2044,8 +2044,6 @@
 				DA090655C7CBDE215D9F4DCB /* XCRemoteSwiftPackageReference "swift-nio-extras" */,
 				619F8AC3394BA1BB625A7949 /* XCRemoteSwiftPackageReference "swift-nio-http2" */,
 				62D658CCDB77CB6BEA2F60DA /* XCRemoteSwiftPackageReference "swift-protobuf" */,
-				FC609F686275F1E82CA0E39E /* XCLocalSwiftPackageReference "LocalPackages/SwiftQuiche" */,
-				C8DF9EC80944D94DBC3C8287 /* XCLocalSwiftPackageReference "LocalPackages/SwiftLsquic" */,
 				B36ABCCF2F6B8A840078D8B0 /* XCLocalSwiftPackageReference "LocalPackages/KnotUI" */,
 				B36ABCD22F6B8AB60078D8B0 /* XCLocalSwiftPackageReference "LocalPackages/KnotCore" */,
 				B36ABCD52F6B8B040078D8B0 /* XCLocalSwiftPackageReference "LocalPackages/TunnelServices" */,
@@ -3025,14 +3023,6 @@
 		B36ABCD52F6B8B040078D8B0 /* XCLocalSwiftPackageReference "LocalPackages/TunnelServices" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = LocalPackages/TunnelServices;
-		};
-		C8DF9EC80944D94DBC3C8287 /* XCLocalSwiftPackageReference "LocalPackages/SwiftLsquic" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = LocalPackages/SwiftLsquic;
-		};
-		FC609F686275F1E82CA0E39E /* XCLocalSwiftPackageReference "LocalPackages/SwiftQuiche" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = LocalPackages/SwiftQuiche;
 		};
 /* End XCLocalSwiftPackageReference section */
 
