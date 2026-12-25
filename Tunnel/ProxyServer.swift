@@ -98,7 +98,7 @@ final class ProxyServer {
         from.receive(minimumIncompleteLength: 1, maximumLength: 256 * 1024) { [weak self] data, _, complete, err in
             guard let self = self else { return }
             if let data = data, !data.isEmpty {
-                to.send(content: data, completion: { _ in })
+                to.send(content: data, completion: .contentProcessed { _ in })
                 self.pipe(from: from, to: to, isTLS: isTLS)
             } else if complete || err != nil {
                 from.cancel()
@@ -121,7 +121,7 @@ final class ProxyServer {
         var respBuf = Data()
         var responded = false
         conn2.start(queue: queue)
-        conn2.send(content: raw, completion: { _ in })
+        conn2.send(content: raw, completion: .contentProcessed { _ in })
         relayRest(from: conn2, to: conn, first: nil, complete: false, err: nil,
                   respBuf: &respBuf, responded: &responded, rec: rec)
     }
@@ -139,7 +139,7 @@ final class ProxyServer {
                 rec2.resSize = respBuf.count
                 CaptureShare.appendRecord(rec2)
             }
-            to.send(content: d, completion: { _ in })
+            to.send(content: d, completion: .contentProcessed { _ in })
         }
         if complete || err != nil {
             from.cancel(); to.cancel()
