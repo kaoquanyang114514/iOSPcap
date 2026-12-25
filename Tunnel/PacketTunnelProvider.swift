@@ -23,9 +23,9 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
         proxy.matchDomains = [""]
         proxy.exceptionList = []
         proxy.excludeSimpleHostnames = false
-        proxy.proxyAutoConfigurationEnable = false
-        proxy.httpEnable = true
-        proxy.httpsEnable = true
+        proxy.autoProxyConfigurationEnabled = false
+        proxy.httpEnabled = true
+        proxy.httpsEnabled = true
         settings.proxySettings = proxy
 
         setTunnelNetworkSettings(settings) { [weak self] err in
@@ -48,7 +48,7 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
         completionHandler()
     }
 
-    override func handleAppMessage(_ messageData: Data, completionHandler: @escaping (Data?) -> Void) {
+    override func handleAppMessage(_ messageData: Data, completionHandler: @escaping @Sendable (Data?) -> Void) {
         // App 发来消息（如 "ping"）
         let msg = String(data: messageData, encoding: .utf8) ?? ""
         if msg == "ping" {
