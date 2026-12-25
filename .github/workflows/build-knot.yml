@@ -3,6 +3,9 @@ name: Build Knot iOS
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-knot:
     runs-on: macos-15
@@ -38,6 +41,13 @@ jobs:
           echo "Appex: $APPEX"
           ls -la "$APPEX"
           ldid -Sentitlements/tunnel.entitlements "$APPEX/PacketTunnel-iOS"
+          echo "--- app entitlements:"
+          ldid -e "$APP/KnotApp-iOS"
+          echo "--- appex entitlements:"
+          ldid -e "$APPEX/PacketTunnel-iOS"
+          echo "--- bundle ids:"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APPEX/Info.plist"
 
       - name: Package IPA
         working-directory: knot
@@ -49,8 +59,14 @@ jobs:
           zip -qry Knot-unsigned.ipa Payload
           ls -la Knot-unsigned.ipa
 
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Knot-ipa
-          path: knot/Knot-unsigned.ipa
+      - name: Upload IPA to Release
+        working-directory: knot
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view knot-ipa --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create knot-ipa --repo "$GITHUB_REPOSITORY" \
+              --title "Knot iOS 抓包工具 IPA" \
+              --notes "MITM HTTPS 抓包工具，未签名 IPA（TrollStore / 自签安装）"
+          gh release upload knot-ipa Knot-unsigned.ipa --repo "$GITHUB_REPOSITORY" --clobber
+          echo "uploaded to release knot-ipa"
