@@ -29,7 +29,7 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
         settings.proxySettings = proxy
 
         setTunnelNetworkSettings(settings) { [weak self] err in
-            guard let self = self else { return completionHandler(nil) }
+            guard let self = self else { return completionHandler?(nil) }
             if let err = err {
                 completionHandler(err)
                 return
@@ -38,7 +38,7 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
             self.proxy.start(port: 8080)
             self.tunLoop.provider = self
             self.tunLoop.start()
-            completionHandler(nil)
+            completionHandler?(nil)
         }
     }
 
@@ -52,9 +52,9 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
         // App 发来消息（如 "ping"）
         let msg = String(data: messageData, encoding: .utf8) ?? ""
         if msg == "ping" {
-            completionHandler("pong".data(using: .utf8))
+            completionHandler?("pong".data(using: .utf8))
         } else {
-            completionHandler(nil)
+            completionHandler?(nil)
         }
     }
 }
