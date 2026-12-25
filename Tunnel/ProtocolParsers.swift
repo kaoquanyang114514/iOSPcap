@@ -36,8 +36,8 @@ enum HTTPParse {
         if first.count >= 3 { r.version = String(first[2]) }
         for line in lines.dropFirst() {
             if let idx = line.firstIndex(of: ":") {
-                let k = String(line[..<idx]).trimmingCharacters(in: .whitespaces)
-                let v = String(line[line.index(after: idx)...]).trimmingCharacters(in: .whitespaces)
+                let k = String(line[..<idx]).trimmingCharacters(in: CharacterSet.whitespaces)
+                let v = String(line[line.index(after: idx)...]).trimmingCharacters(in: CharacterSet.whitespaces)
                 r.headers[k.lowercased()] = v
             }
         }
@@ -60,8 +60,8 @@ enum HTTPParse {
         if first.count >= 3 { r.reason = String(first[2]) }
         for line in lines.dropFirst() {
             if let idx = line.firstIndex(of: ":") {
-                let k = String(line[..<idx]).trimmingCharacters(in: .whitespaces)
-                let v = String(line[line.index(after: idx)...]).trimmingCharacters(in: .whitespaces)
+                let k = String(line[..<idx]).trimmingCharacters(in: CharacterSet.whitespaces)
+                let v = String(line[line.index(after: idx)...]).trimmingCharacters(in: CharacterSet.whitespaces)
                 r.headers[k.lowercased()] = v
             }
         }
@@ -89,13 +89,13 @@ enum HTTPParse {
             var j = i
             while j < body.count && body[j] != 13 { j += 1 }
             guard j + 1 < body.count, body[j+1] == 10 else { break }
-            let sizeStr = String(bytes: d[i..<j], encoding: .utf8) ?? ""
+            let sizeStr = String(bytes: body[i..<j], encoding: .utf8) ?? ""
             let sizeHex = sizeStr.split(separator: ";").first.map(String.init) ?? sizeStr
-            guard let size = Int(sizeHex.trimmingCharacters(in: .whitespaces), radix: 16) else { break }
+            guard let size = Int(sizeHex.trimmingCharacters(in: CharacterSet.whitespaces), radix: 16) else { break }
             i = j + 2
             if size == 0 { break }
             guard i + size <= body.count else { break }
-            out.append(contentsOf: d[i..<(i+size)])
+            out.append(contentsOf: body[i..<(i+size)])
             i += size
             // 跳过 \r\n
             if i + 1 < body.count && body[i] == 13 && body[i+1] == 10 { i += 2 }
