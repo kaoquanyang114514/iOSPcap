@@ -87,8 +87,8 @@ enum HTTPParse {
         while i < body.count {
             // 行：chunk size (hex)，可能有扩展
             var j = i
-            while j < body.count && d[j] != 13 { j += 1 }
-            guard j + 1 < body.count, d[j+1] == 10 else { break }
+            while j < body.count && body[j] != 13 { j += 1 }
+            guard j + 1 < body.count, body[j+1] == 10 else { break }
             let sizeStr = String(bytes: d[i..<j], encoding: .utf8) ?? ""
             let sizeHex = sizeStr.split(separator: ";").first.map(String.init) ?? sizeStr
             guard let size = Int(sizeHex.trimmingCharacters(in: .whitespaces), radix: 16) else { break }
@@ -98,7 +98,7 @@ enum HTTPParse {
             out.append(contentsOf: d[i..<(i+size)])
             i += size
             // 跳过 \r\n
-            if i + 1 < body.count && d[i] == 13 && d[i+1] == 10 { i += 2 }
+            if i + 1 < body.count && body[i] == 13 && body[i+1] == 10 { i += 2 }
         }
         return out
     }
