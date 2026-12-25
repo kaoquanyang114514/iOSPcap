@@ -84,7 +84,7 @@ final class ProxyServer {
 
         // 回应 CONNECT 已建立
         let ok = "HTTP/1.1 200 Connection Established\r\n\r\n"
-        conn.send(content: ok.data(using: .utf8), completion: { _ in })
+        conn.send(content: ok.data(using: .utf8), completion: .contentProcessed { _ in })
         // 连接真实目标并双向转发
         let conn2 = NWConnection(host: NWEndpoint.Host(host), port: NWEndpoint.Port(rawValue: port)!, using: .tcp)
         conn2.start(queue: queue)
