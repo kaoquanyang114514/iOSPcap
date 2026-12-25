@@ -9,7 +9,7 @@ struct IPv4Header {
     var id: UInt16 = 0
     var flagsFrag: UInt16 = 0x4000
     var ttl: UInt8 = 64
-    var protocol: UInt8 = 6   // 6=TCP 17=UDP
+    var proto: UInt8 = 6      // 6=TCP 17=UDP
     var checksum: UInt16 = 0
     var srcIP: UInt32 = 0
     var dstIP: UInt32 = 0
@@ -24,7 +24,7 @@ struct IPv4Header {
         h.id = UInt16(data[4]) << 8 | UInt16(data[5])
         h.flagsFrag = UInt16(data[6]) << 8 | UInt16(data[7])
         h.ttl = data[8]
-        h.protocol = data[9]
+        h.proto = data[9]
         h.checksum = UInt16(data[10]) << 8 | UInt16(data[11])
         h.srcIP = uint32(data, 12)
         h.dstIP = uint32(data, 16)
