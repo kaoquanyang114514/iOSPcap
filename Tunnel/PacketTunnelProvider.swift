@@ -29,7 +29,7 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
         settings.proxySettings = proxy
 
         setTunnelNetworkSettings(settings) { [weak self] err in
-            guard let self = self else { return completionHandler?(nil) }
+            guard let self = self else { return completionHandler(nil) }
             if let err = err {
                 completionHandler(err)
                 return
